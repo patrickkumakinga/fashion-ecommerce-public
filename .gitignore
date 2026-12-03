@@ -1,8 +1,9 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
-/.pnp
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +11,81 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ==========================================
+# NEXT.JS
+# ==========================================
+.next/
+out/
+build/
+dist/
 
-# next.js
-/.next/
-/out/
+# ==========================================
+# ENVIRONMENT VARIABLES - NEVER COMMIT
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
 
-# production
-/build
-
-# misc
-.DS_Store
+# ==========================================
+# SECRETS AND PRIVATE KEYS
+# ==========================================
 *.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
 
-# debug
+# ==========================================
+# DATABASE BACKUPS AND DUMPS
+# ==========================================
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ==========================================
+# TESTING AND COVERAGE
+# ==========================================
+coverage/
+.nyc_output/
 
-# vercel
-.vercel
-
-# typescript
+# ==========================================
+# TYPESCRIPT
+# ==========================================
 *.tsbuildinfo
 next-env.d.ts
+
+# ==========================================
+# DEPLOYMENT
+# ==========================================
+.vercel/
+
+# ==========================================
+# EDITORS AND OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+tmp/
+temp/
+*.tmp

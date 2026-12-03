@@ -1,0 +1,116 @@
+/*
+  Fashion by S!mpleCode — Design System
+  Identité visuelle partagée par les pages de la boutique.
+*/
+
+:root {
+  /* Palette de marque */
+  --brand-ink: #171717;
+  --brand-paper: #f5f3ef;
+  --brand-white: #ffffff;
+  --brand-burgundy: #9f1239;
+  --brand-burgundy-hover: #881337;
+  --brand-muted: #737373;
+  --brand-border: #e7e5e4;
+  --brand-soft: #faf7f5;
+
+  /* Formes et ombres */
+  --brand-radius-sm: 0.5rem;
+  --brand-radius-md: 0.875rem;
+  --brand-radius-lg: 1.25rem;
+  --brand-shadow-card: 0 4px 18px rgb(23 23 23 / 5%);
+}
+
+/* Couleurs et typographies disponibles dans les classes Tailwind */
+@theme inline {
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-burgundy: var(--brand-burgundy);
+  --color-brand-burgundy-hover: var(--brand-burgundy-hover);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-border: var(--brand-border);
+  --color-brand-soft: var(--brand-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-heading: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Styles communs à la boutique */
+.shop-container {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+.shop-eyebrow {
+  color: var(--brand-burgundy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.shop-heading {
+  color: var(--brand-ink);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.shop-muted {
+  color: var(--brand-muted);
+}
+
+.shop-card {
+  overflow: hidden;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-lg);
+  background: var(--brand-white);
+  box-shadow: var(--brand-shadow-card);
+}
+
+.shop-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--brand-ink);
+  border-radius: 9999px;
+  background: var(--brand-ink);
+  padding: 0.75rem 1.5rem;
+  color: var(--brand-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.shop-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-burgundy);
+  background: var(--brand-burgundy);
+}
+
+.shop-button:focus-visible,
+.shop-card a:focus-visible {
+  outline: 2px solid var(--brand-burgundy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .shop-container {
+    width: min(100% - 2rem, 80rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-button {
+    transition: none;
+  }
+}
