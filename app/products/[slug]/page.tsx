@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, eq, and } from "drizzle-orm";
@@ -8,9 +9,9 @@ import {
   productImages,
   productVariants,
 } from "@/db/schema";
+
 import ProductGallery from "@/components/shop/product-gallery";
 import AddToCartButton from "@/components/shop/add-to-cart-button";
-
 import Navbar from "@/components/shop/navbar";
 
 type Props = {
@@ -75,12 +76,13 @@ export default async function ProductDetailsPage({
     imageList.find((image) => image.isPrimary) ?? imageList[0];
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
-      
-      {/* navbar */}
+    <main className="flex min-h-screen flex-col bg-white text-gray-900">
+
+      {/* NAVBAR */}
       <Navbar />
 
-      <div className="mx-auto max-w-7xl px-5 py-6 text-sm text-gray-500">
+      {/* BREADCRUMB */}
+      <div className="mx-auto w-full max-w-7xl px-5 py-6 text-sm text-gray-500">
         <Link href="/" className="hover:text-rose-600">
           Accueil
         </Link>
@@ -90,7 +92,9 @@ export default async function ProductDetailsPage({
         <span className="text-gray-900">{product.name}</span>
       </div>
 
-      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 pb-16 sm:gap-10 sm:px-5 md:grid-cols-2 md:gap-16">
+      {/* PRODUCT DETAILS */}
+      <section className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-6 px-4 pb-16 sm:gap-10 sm:px-5 md:grid-cols-2 md:gap-16">
+
         <ProductGallery
           productName={product.name}
           images={imageList.map((image) => ({
@@ -102,6 +106,7 @@ export default async function ProductDetailsPage({
         />
 
         <div className="py-2 sm:py-4">
+
           <p className="text-sm font-semibold uppercase tracking-widest text-rose-600">
             Fashion by S!mpleCode
           </p>
@@ -170,13 +175,16 @@ export default async function ProductDetailsPage({
           >
             ← Continuer mes achats
           </Link>
+
         </div>
       </section>
 
-      <footer className="bg-black px-5 py-8 text-center text-sm text-gray-400">
+      {/* FOOTER */}
+      <footer className="mt-auto bg-black px-5 py-8 text-center text-sm text-gray-400">
         © 2026 Fashion by S!mpleCode.
         Tous droits réservés.
       </footer>
+
     </main>
   );
 }
